@@ -106,12 +106,25 @@
   els.fileInput.addEventListener('change', () => {
     const f = els.fileInput.files[0];
     if (!f) return;
+    if (!f.type.startsWith('image/')) {
+      setStatus('error · not an image file');
+      return;
+    }
+    // auto-switch to image mode so the upload is visible
+    teardown();
+    mode = 'image';
+    els.mode.forEach(x => x.classList.toggle('is-active', x.dataset.mode === 'image'));
+    els.video.style.display = 'none';
+    els.image.style.display = '';
+
     const url = URL.createObjectURL(f);
     els.image.src = url;
+    setStatus('decoding…');
     els.image.onload = () => {
       showPlaceholder(false);
       analyzeImage(els.image);
     };
+    els.image.onerror = () => setStatus('error · could not decode image');
   });
 
   // pause
