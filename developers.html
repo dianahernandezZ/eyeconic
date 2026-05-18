@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Developers — Eyeconic</title>
+<meta name="description" content="Eyeconic API reference. POST /v1/analyze, curl/Python/JS/Unity samples, 52 blendshape catalog." />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23061A33'/><circle cx='12' cy='12' r='5' fill='%2300B7E0'/><circle cx='12' cy='12' r='2' fill='%23020E22'/></svg>" />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/eye.css" />
+<link rel="stylesheet" href="css/developers.css" />
+<link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas class="ocean-bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <span class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 14">
+          <path class="sclera-m" d="M1 7 C5 1.5 19 1.5 23 7 C19 12.5 5 12.5 1 7 Z"/>
+          <circle class="iris-m iris-r" cx="12" cy="7" r="3.6"/>
+          <circle class="pupil-m" cx="12" cy="7" r="1.4"/>
+        </svg>
+      </span>
+      <span>Eyeconic</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="product.html">Product</a>
+      <a href="developers.html">Developers</a>
+      <a href="use-cases.html">Use cases</a>
+      <a href="manifesto.html">Manifesto</a>
+      <a href="play.html">Play</a>
+    </nav>
+    <a class="nav-cta" href="manifesto.html#contact">Request access <span class="arrow">→</span></a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="dev-hero">
+    <div class="shell">
+      <div class="eyebrow reveal"><span class="dot"></span>developers · v0.1</div>
+      <h1 class="display reveal delay-1">
+        Send a frame.<br/>
+        Get back <em>a face.</em>
+      </h1>
+      <p class="lead reveal delay-2">
+        REST over HTTPS. JSON in, JSON out. The same schema whether you POST
+        a JPEG, a base64 blob, or stream a WebSocket. Sub-20-millisecond on
+        CPU, scales linearly per core, zero per-request setup.
+      </p>
+      <div class="quick reveal delay-3">
+        <a href="#auth">Auth</a>
+        <a href="#endpoints">Endpoints</a>
+        <a href="#samples">Code samples</a>
+        <a href="#catalog">Blendshape catalog</a>
+        <a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">Live /docs ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="auth-block" id="auth">
+    <div class="shell">
+      <div class="reveal">
+        <div class="eyebrow"><span class="dot"></span>01 / auth</div>
+        <h2 class="display">A <em>token</em>. A header.</h2>
+        <p>
+          During the private beta, requests carry an <code class="mono">Authorization: Bearer …</code>
+          header. The token is scoped to your project and rate-limited
+          per-second, not per-month — Eyeconic is built for live avatars,
+          not batch jobs.
+        </p>
+        <p class="note">⏵ beta · request access from the manifesto page</p>
+      </div>
+      <div class="codeblock reveal delay-1" id="cb-auth">
+        <div class="head">
+          <span class="dots"><span></span><span></span><span></span></span>
+          <span>http · headers</span>
+          <button class="copy" data-copy="#cb-auth pre">COPY</button>
+        </div>
+<pre><span class="k">POST</span> /v1/analyze <span class="c">HTTP/1.1</span>
+<span class="k">Host</span>: api.eyeconic.tech
+<span class="k">Authorization</span>: <span class="s">Bearer eyc_live_••••••••••••••</span>
+<span class="k">Content-Type</span>: <span class="s">multipart/form-data; boundary=…</span>
+<span class="k">Accept</span>: <span class="s">application/json</span>
+</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="endpoints" id="endpoints">
+    <div class="shell">
+      <div class="eyebrow reveal"><span class="dot"></span>02 / endpoints</div>
+      <h2 class="display reveal">Three routes. <em>One schema.</em></h2>
+      <div class="endpoint reveal">
+        <span class="verb">POST</span>
+        <span class="path">/v1/analyze</span>
+        <span class="desc">Multipart upload. One image, one face, full analysis JSON. The path of least resistance.</span>
+      </div>
+      <div class="endpoint reveal">
+        <span class="verb">POST</span>
+        <span class="path">/v1/analyze/base64</span>
+        <span class="desc">Same response, but the image is sent as a base64 string in JSON. Better for browser → API loops.</span>
+      </div>
+      <div class="endpoint reveal">
+        <span class="verb get">GET</span>
+        <span class="path">/health</span>
+        <span class="desc">Returns <code class="mono">{"ok": true}</code> plus model version. Useful for load balancers and uptime monitors.</span>
+      </div>
+      <div class="endpoint reveal">
+        <span class="verb get">GET</span>
+        <span class="path">/docs</span>
+        <span class="desc">Interactive Swagger UI. Try a request from the browser. <a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener" style="color:var(--iris)">Open ↗</a></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="tabs" id="samples">
+    <div class="shell">
+      <div class="eyebrow reveal"><span class="dot"></span>03 / code</div>
+      <h2 class="display reveal">Wire it up <em>in four lines.</em></h2>
+      <div data-tabs>
+        <div class="tab-strip reveal">
+          <button data-tab="curl" class="is-active">curl</button>
+          <button data-tab="py">Python</button>
+          <button data-tab="js">JavaScript</button>
+          <button data-tab="unity">Unity (C#)</button>
+          <button data-tab="ws">WebSocket</button>
+        </div>
+
+        <div data-panel="curl" class="is-active">
+          <div class="codeblock reveal" id="cb-curl">
+            <div class="head">
+              <span class="dots"><span></span><span></span><span></span></span>
+              <span>shell · bash</span>
+              <button class="copy" data-copy="#cb-curl pre">COPY</button>
+            </div>
+<pre><span class="c"># single-shot analysis from a JPEG on disk</span>
+<span class="f">curl</span> -X POST https://api.eyeconic.tech/v1/analyze \
+  -H <span class="s">"Authorization: Bearer $EYC_TOKEN"</span> \
+  -F <span class="s">"image=@face.jpg"</span>
+</pre>
+          </div>
+        </div>
+
+        <div data-panel="py">
+          <div class="codeblock" id="cb-py">
+            <div class="head">
+              <span class="dots"><span></span><span></span><span></span></span>
+              <span>python · requests</span>
+              <button class="copy" data-copy="#cb-py pre">COPY</button>
+            </div>
+<pre><span class="k">import</span> requests
+
+<span class="f">resp</span> = requests.post(
+    <span class="s">"https://api.eyeconic.tech/v1/analyze"</span>,
+    headers={<span class="s">"Authorization"</span>: <span class="s">f"Bearer {TOKEN}"</span>},
+    files={<span class="s">"image"</span>: <span class="f">open</span>(<span class="s">"face.jpg"</span>, <span class="s">"rb"</span>)},
+    timeout=<span class="n">2</span>,
+)
+data = resp.json()
+<span class="f">print</span>(data[<span class="s">"eyes"</span>][<span class="s">"left"</span>][<span class="s">"gaze"</span>])
+<span class="c"># -> [-0.18, 0.04]</span>
+</pre>
+          </div>
+        </div>
+
+        <div data-panel="js">
+          <div class="codeblock" id="cb-js">
+            <div class="head">
+              <span class="dots"><span></span><span></span><span></span></span>
+              <span>javascript · browser</span>
+              <button class="copy" data-copy="#cb-js pre">COPY</button>
+            </div>
+<pre><span class="k">const</span> grab = <span class="f">async</span> () =&gt; {
+  <span class="k">const</span> v = document.<span class="f">querySelector</span>(<span class="s">'video'</span>);
+  <span class="k">const</span> c = document.<span class="f">createElement</span>(<span class="s">'canvas'</span>);
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.<span class="f">getContext</span>(<span class="s">'2d'</span>).<span class="f">drawImage</span>(v, <span class="n">0</span>, <span class="n">0</span>);
+
+  <span class="k">const</span> r = <span class="k">await</span> <span class="f">fetch</span>(<span class="s">'/v1/analyze/base64'</span>, {
+    method: <span class="s">'POST'</span>,
+    headers: { <span class="s">'Content-Type'</span>: <span class="s">'application/json'</span> },
+    body: <span class="f">JSON.stringify</span>({
+      image_base64: c.<span class="f">toDataURL</span>(<span class="s">'image/jpeg'</span>, <span class="n">0.8</span>),
+    }),
+  });
+  <span class="k">return</span> r.<span class="f">json</span>();
+};
+</pre>
+          </div>
+        </div>
+
+        <div data-panel="unity">
+          <div class="codeblock" id="cb-unity">
+            <div class="head">
+              <span class="dots"><span></span><span></span><span></span></span>
+              <span>unity · C# coroutine</span>
+              <button class="copy" data-copy="#cb-unity pre">COPY</button>
+            </div>
+<pre><span class="k">IEnumerator</span> StreamFrame(<span class="k">byte</span>[] jpeg) {
+    <span class="k">var</span> form = <span class="k">new</span> WWWForm();
+    form.<span class="f">AddBinaryData</span>(<span class="s">"image"</span>, jpeg, <span class="s">"f.jpg"</span>, <span class="s">"image/jpeg"</span>);
+
+    <span class="k">using</span> <span class="k">var</span> req = UnityWebRequest.<span class="f">Post</span>(EYC_URL, form);
+    req.<span class="f">SetRequestHeader</span>(<span class="s">"Authorization"</span>, <span class="s">$"Bearer {token}"</span>);
+    <span class="k">yield return</span> req.<span class="f">SendWebRequest</span>();
+
+    <span class="k">var</span> face = JsonUtility.<span class="f">FromJson</span>&lt;EyeFrame&gt;(req.downloadHandler.text);
+    <span class="f">ApplyToMetaHuman</span>(face.blendshapes);
+}
+</pre>
+          </div>
+        </div>
+
+        <div data-panel="ws">
+          <div class="codeblock" id="cb-ws">
+            <div class="head">
+              <span class="dots"><span></span><span></span><span></span></span>
+              <span>websocket · streaming</span>
+              <button class="copy" data-copy="#cb-ws pre">COPY</button>
+            </div>
+<pre><span class="k">const</span> ws = <span class="k">new</span> <span class="f">WebSocket</span>(<span class="s">'wss://api.eyeconic.tech/v1/stream'</span>);
+ws.<span class="f">addEventListener</span>(<span class="s">'open'</span>, () =&gt; {
+  ws.<span class="f">send</span>(<span class="f">JSON.stringify</span>({ token: EYC_TOKEN, fps: <span class="n">30</span> }));
+  <span class="f">setInterval</span>(() =&gt; ws.<span class="f">send</span>(grabFrame()), <span class="n">33</span>);
+});
+ws.<span class="f">addEventListener</span>(<span class="s">'message'</span>, (e) =&gt; {
+  <span class="k">const</span> face = <span class="f">JSON.parse</span>(e.data);
+  rig.<span class="f">apply</span>(face.blendshapes);
+});
+<span class="c">// rolling p50: 14.8 ms · client-perceived</span>
+</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <div class="shell">
+      <div class="catalog-head">
+        <div class="reveal">
+          <div class="eyebrow"><span class="dot"></span>04 / blendshape catalog</div>
+          <h2 class="display">Fifty-two <em>shapes</em>.</h2>
+        </div>
+        <p class="reveal delay-1">
+          ARKit-compatible names. If you already rig MetaHuman, VRoid, VRM,
+          or Apple's reference faces, the keys map 1:1. No renaming.
+        </p>
+      </div>
+      <div class="catalog-grid reveal">
+        <!-- eye -->
+        <div class="shape eye-group"><span class="key">▸</span> eyeBlinkLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeBlinkRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookDownLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookDownRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookInLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookInRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookOutLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookOutRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookUpLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeLookUpRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeSquintLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeSquintRight</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeWideLeft</div>
+        <div class="shape eye-group"><span class="key">▸</span> eyeWideRight</div>
+        <!-- brow -->
+        <div class="shape brow-group"><span class="key">▸</span> browDownLeft</div>
+        <div class="shape brow-group"><span class="key">▸</span> browDownRight</div>
+        <div class="shape brow-group"><span class="key">▸</span> browInnerUp</div>
+        <div class="shape brow-group"><span class="key">▸</span> browOuterUpLeft</div>
+        <div class="shape brow-group"><span class="key">▸</span> browOuterUpRight</div>
+        <!-- cheek + nose -->
+        <div class="shape cheek-group"><span class="key">▸</span> cheekPuff</div>
+        <div class="shape cheek-group"><span class="key">▸</span> cheekSquintLeft</div>
+        <div class="shape cheek-group"><span class="key">▸</span> cheekSquintRight</div>
+        <div class="shape cheek-group"><span class="key">▸</span> noseSneerLeft</div>
+        <div class="shape cheek-group"><span class="key">▸</span> noseSneerRight</div>
+        <!-- jaw -->
+        <div class="shape mouth-group"><span class="key">▸</span> jawForward</div>
+        <div class="shape mouth-group"><span class="key">▸</span> jawLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> jawRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> jawOpen</div>
+        <!-- mouth -->
+        <div class="shape mouth-group"><span class="key">▸</span> mouthClose</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthFunnel</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthPucker</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthSmileLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthSmileRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthFrownLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthFrownRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthDimpleLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthDimpleRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthStretchLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthStretchRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthRollLower</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthRollUpper</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthShrugLower</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthShrugUpper</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthPressLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthPressRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthLowerDownLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthLowerDownRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthUpperUpLeft</div>
+        <div class="shape mouth-group"><span class="key">▸</span> mouthUpperUpRight</div>
+        <div class="shape mouth-group"><span class="key">▸</span> tongueOut</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="ambient-eye l"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="ambient-eye r"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="shell">
+      <h2 class="display reveal">Got <em>a token?</em></h2>
+      <p class="reveal delay-1">Press a button, you'll be looking at JSON in under two minutes.</p>
+      <div class="actions reveal delay-2">
+        <a class="btn btn-primary" href="play.html">Open the sandbox <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">Live /docs <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="signature">
+      <span class="eyebrow"><span class="dot"></span>eyeconic.tech</span>
+      <div style="margin-top: 18px">An avatar API where the iris is <em>awake</em>.</div>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="product.html">What it does</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="play.html">Live demo</a></li>
+        <li><a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">API reference ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="use-cases.html">Use cases</a></li>
+        <li><a href="manifesto.html#contact">Contact</a></li>
+        <li><a href="mailto:dianahernandez@eyeconic.tech">dianahernandez@eyeconic.tech</a></li>
+        <li><a href="https://github.com/dianahernandezZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="https://api.eyeconic.tech/health" target="_blank" rel="noopener">API health ↗</a></li>
+        <li><a>v0.1 · 2026-05</a></li>
+        <li><a>Frankfurt · eu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <div>© <span data-year></span> Eyeconic. All eyes reserved.</div>
+    <div class="depth-meter">depth · 11,034 m · the watching layer</div>
+  </div>
+</footer>
+
+<script src="js/eye.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

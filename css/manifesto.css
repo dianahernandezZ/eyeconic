@@ -1,0 +1,300 @@
+/* Eyeconic — manifesto */
+
+/* GIANT AMBIENT EYE */
+.manifest-eye {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.18;
+  filter: blur(0.4px);
+}
+.manifest-eye .eye {
+  width: min(95vw, 1200px);
+  height: min(70vh, 800px);
+  transform: scale(1.6);
+}
+.manifest-eye::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 50%, transparent 30%, var(--abyss) 75%);
+}
+
+/* HERO */
+.man-hero {
+  position: relative;
+  z-index: 1;
+  padding: 200px 0 60px;
+  text-align: center;
+}
+.man-hero .eyebrow { justify-content: center; margin-bottom: 26px; }
+.man-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(56px, 10vw, 168px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  font-weight: 400;
+  margin-bottom: 36px;
+  font-variation-settings: 'opsz' 144, 'SOFT' 30;
+}
+.man-hero h1 em { font-style: italic; color: var(--iris); font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1; }
+.man-hero .credit {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pearl-dim);
+}
+
+/* ESSAY */
+.essay {
+  position: relative;
+  z-index: 1;
+  padding: 80px 0 100px;
+}
+.essay .shell {
+  max-width: 760px;
+}
+.essay .chapter {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 60px 0 18px;
+}
+.essay h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 4.5vw, 56px);
+  letter-spacing: -0.022em;
+  line-height: 1.05;
+  margin-bottom: 28px;
+  font-weight: 400;
+}
+.essay h2 em { font-style: italic; color: var(--iris); }
+.essay p {
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--pearl);
+  margin-bottom: 22px;
+}
+.essay p em { color: var(--iris); font-style: italic; }
+.essay p strong { color: var(--amber); font-weight: 600; }
+.essay .drop::first-letter {
+  font-family: var(--display);
+  font-size: 5em;
+  float: left;
+  line-height: 0.86;
+  padding: 8px 14px 0 0;
+  color: var(--iris);
+  font-style: italic;
+  font-variation-settings: 'opsz' 144, 'SOFT' 80, 'WONK' 1;
+}
+.essay blockquote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  padding: 32px 0 32px 36px;
+  margin: 36px 0;
+  border-left: 2px solid var(--iris);
+  color: var(--pearl);
+}
+.essay blockquote em { color: var(--amber); }
+.essay .marker {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--pearl-dim);
+  text-align: center;
+  margin: 70px 0;
+  position: relative;
+}
+.essay .marker::before,
+.essay .marker::after {
+  content: '';
+  display: inline-block;
+  width: 60px;
+  height: 1px;
+  background: var(--hairline);
+  vertical-align: middle;
+  margin: 0 18px;
+}
+
+/* SIGN-OFF */
+.signoff {
+  position: relative;
+  z-index: 1;
+  padding: 100px 0;
+  text-align: center;
+}
+.signoff .shell { max-width: 720px; }
+.signoff .who {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 14px;
+}
+.signoff h3 {
+  font-family: var(--display);
+  font-size: clamp(28px, 3.2vw, 40px);
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+.signoff h3 em { font-style: italic; color: var(--iris); }
+.signoff .where { color: var(--pearl-dim); font-size: 14px; }
+
+/* CONTACT FORM */
+.contact {
+  position: relative;
+  z-index: 1;
+  padding: 120px 0;
+  border-top: 1px solid var(--hairline);
+  background: linear-gradient(180deg, transparent, rgba(2,8,20,0.7));
+}
+.contact .shell {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 64px;
+  align-items: start;
+}
+.contact .lead {
+  position: sticky;
+  top: 100px;
+}
+.contact .eyebrow { margin-bottom: 18px; }
+.contact h2 {
+  font-family: var(--display);
+  font-size: clamp(40px, 5vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin-bottom: 22px;
+  font-weight: 400;
+}
+.contact h2 em { font-style: italic; color: var(--iris); }
+.contact p { color: var(--pearl-dim); line-height: 1.55; margin-bottom: 12px; }
+.contact .perks {
+  margin-top: 30px;
+  display: grid;
+  gap: 16px;
+}
+.contact .perk {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.contact .perk .glyph {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: rgba(0,183,224,0.1);
+  border: 1px solid rgba(0,183,224,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--iris);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.contact .perk .txt { font-size: 14px; color: var(--pearl-dim); line-height: 1.55; }
+.contact .perk .txt strong { color: var(--pearl); font-weight: 500; display: block; margin-bottom: 2px; }
+
+.waitlist {
+  padding: 36px;
+  border-radius: 24px;
+  border: 1px solid var(--hairline);
+  background: linear-gradient(180deg, rgba(6,26,51,0.5), rgba(3,19,43,0.85));
+}
+.waitlist .head {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--iris);
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.waitlist .head::before {
+  content: '';
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--iris);
+  box-shadow: 0 0 14px var(--iris);
+  animation: blink 2s var(--ease) infinite;
+}
+.field {
+  margin-bottom: 18px;
+}
+.field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pearl-dim);
+  margin-bottom: 8px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  background: rgba(2,8,20,0.6);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: var(--pearl);
+  font-family: var(--sans);
+  font-size: 14px;
+  transition: 0.25s var(--ease);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: rgba(0,183,224,0.6);
+  background: rgba(0,183,224,0.04);
+  box-shadow: 0 0 0 4px rgba(0,183,224,0.08);
+}
+.field textarea { resize: vertical; min-height: 100px; }
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.waitlist .submit {
+  width: 100%;
+  margin-top: 8px;
+  justify-content: center;
+}
+.waitlist .status {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pearl-dim);
+  text-align: center;
+}
+.waitlist .status.is-ok {
+  color: var(--iris);
+}
+
+@media (max-width: 880px) {
+  .contact .shell { grid-template-columns: 1fr; gap: 36px; }
+  .contact .lead { position: static; }
+  .field-row { grid-template-columns: 1fr; }
+  .essay blockquote { font-size: 22px; padding-left: 22px; }
+}

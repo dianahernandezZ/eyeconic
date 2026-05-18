@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Manifesto — Eyeconic</title>
+<meta name="description" content="Why the eyes are the missing piece. The case for awake avatars, and how to join the private beta." />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23061A33'/><circle cx='12' cy='12' r='5' fill='%2300B7E0'/><circle cx='12' cy='12' r='2' fill='%23020E22'/></svg>" />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/eye.css" />
+<link rel="stylesheet" href="css/manifesto.css" />
+<link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas class="ocean-bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- giant ambient eye behind everything -->
+<div class="manifest-eye" aria-hidden="true">
+  <div class="eye" data-eye data-range="34" data-pupil="26" data-dilate="18"></div>
+</div>
+
+<header class="nav">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <span class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 14">
+          <path class="sclera-m" d="M1 7 C5 1.5 19 1.5 23 7 C19 12.5 5 12.5 1 7 Z"/>
+          <circle class="iris-m iris-r" cx="12" cy="7" r="3.6"/>
+          <circle class="pupil-m" cx="12" cy="7" r="1.4"/>
+        </svg>
+      </span>
+      <span>Eyeconic</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="product.html">Product</a>
+      <a href="developers.html">Developers</a>
+      <a href="use-cases.html">Use cases</a>
+      <a href="manifesto.html">Manifesto</a>
+      <a href="play.html">Play</a>
+    </nav>
+    <a class="nav-cta" href="manifesto.html#contact">Request access <span class="arrow">→</span></a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="man-hero">
+    <div class="shell">
+      <div class="eyebrow reveal"><span class="dot"></span>manifesto · 01 · 2026</div>
+      <h1 class="reveal delay-1">
+        The mouth<br/>
+        is doing<br/>
+        the <em>talking.</em><br/>
+        The eyes are doing<br/>
+        the <em>lying.</em>
+      </h1>
+      <div class="credit reveal delay-2">an essay · no co-author · no apologies</div>
+    </div>
+  </section>
+
+  <section class="essay">
+    <div class="shell">
+      <div class="chapter reveal">i. the missing twelve milliseconds</div>
+      <h2 class="reveal">Every <em>avatar</em> on the internet<br/>is dying in the same place.</h2>
+
+      <p class="drop reveal">
+        Twenty-two years into the synthetic-face arms race, we have rendered
+        pores. We have rendered subsurface scattering. We have rendered the
+        translucence of a soft earlobe lit from behind. We have spent eleven
+        figures teaching computers to draw skin and hair. And yet every single
+        avatar — every VTuber, every brand spokesperson, every NPC, every
+        AI-generated talking head — fails in the same six square centimetres.
+      </p>
+      <p class="reveal">
+        The <em>eye region.</em>
+      </p>
+      <p class="reveal">
+        It's not subtle. It's the first thing a human notices and the last
+        thing rigs solve. We notice in twelve milliseconds, faster than
+        conscious thought. <strong>Twelve milliseconds.</strong> If the eyes
+        are off, the rest of the face doesn't get a second chance.
+      </p>
+
+      <blockquote class="reveal">
+        We can render the texture of a freckle.<br/>
+        We still can't make an avatar <em>look back.</em>
+      </blockquote>
+
+      <div class="chapter reveal">ii. the cargo cult of the blink</div>
+      <h2 class="reveal">Pretty face. <em>Dead</em> stare.</h2>
+
+      <p class="reveal">
+        The current state of the art does one trick: blink every four seconds,
+        rotate the eyeballs toward a script-defined target. Wash. Repeat. We
+        call this "facial animation" because we don't know what else to call
+        it. It is the cargo cult of human-ness. It is what you get when the
+        animator's checklist says "eyes — done" before the eyes have ever been
+        thought about.
+      </p>
+      <p class="reveal">
+        Real eyes do not behave that way. Real eyes <em>saccade.</em> Three
+        to four micro-jumps per second, sub-frame, ballistic. Real pupils
+        dilate when something interesting walks into the room and constrict
+        when light hits them. Real eyelids blink <em>asymmetrically.</em>
+        Real gaze <em>converges</em> when you look at something close. Every
+        one of these signals is a tell, and a face that ignores them is a face
+        we read as <strong>not-a-face.</strong>
+      </p>
+
+      <div class="marker reveal">— intermission · take a breath —</div>
+
+      <div class="chapter reveal">iii. eyeconic, in one sentence</div>
+      <h2 class="reveal">A face is a <em>frame.</em><br/>The frame is the iris.</h2>
+
+      <p class="reveal">
+        We built Eyeconic because we got tired of waiting for the avatar
+        industry to fix the one thing that matters. We don't render skin.
+        We don't generate voice. We don't compose scenes. We send you back
+        a single payload — fifty-two ARKit-compatible shapes, per-eye gaze
+        vectors, head pose, blink state, dilation, squint — derived from
+        whatever camera you have, in <em>fifteen milliseconds.</em>
+      </p>
+      <p class="reveal">
+        That's the entire product. We are not trying to be a 3D engine.
+        We are not trying to be a voice clone. We are not trying to be
+        a digital double. We are <strong>one eye region</strong> wired
+        correctly, and the rest of the rig is yours.
+      </p>
+
+      <blockquote class="reveal">
+        Other APIs detect <em>a face.</em><br/>
+        We detect <em>a glance.</em>
+      </blockquote>
+
+      <div class="chapter reveal">iv. who this is for</div>
+      <h2 class="reveal">If you sell <em>attention</em><br/>you are our customer.</h2>
+
+      <p class="reveal">
+        VTubers whose audience pays in superchats. Virtual influencers whose
+        face has to ship eleven markets without going cross-eyed in one of
+        them. Game studios who want NPCs that <em>notice</em> the player
+        before the player notices the NPC. Brands who want a spokesperson
+        whose eye-line is locked across every campaign, every render, every
+        language dub. Researchers building social robots that have to pass
+        the third-second test.
+      </p>
+      <p class="reveal">
+        You all share the same bottleneck. You all run into it on the same day.
+        You all solve it with the same expensive hack — a VFX team in post,
+        a half-day shoot for "eye plates," a junior animator hand-keying the
+        gaze. We are replacing all of that with one HTTP request.
+      </p>
+
+      <div class="chapter reveal">v. the bet</div>
+      <h2 class="reveal">An iris is a <em>moat</em>.</h2>
+
+      <p class="reveal">
+        Models commoditise. Pipelines commoditise. Voice clones commoditise.
+        The thing that doesn't commoditise is <em>perception</em> — the
+        millisecond a human decides they are being looked at, or not. That
+        decision happens before language, before brand, before product. It
+        happens in the eye.
+      </p>
+      <p class="reveal">
+        We're building the only API in the world that takes that decision
+        seriously. We think in five years there is exactly one company sitting
+        between "video frame" and "rig payload" for awake avatars. We intend
+        to be it.
+      </p>
+      <p class="reveal" style="color: var(--amber); font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; margin-top: 36px;">
+        ⟶ Eyeconic · Frankfurt · 2026
+      </p>
+    </div>
+  </section>
+
+  <section class="signoff">
+    <div class="shell">
+      <div class="who reveal">— signed</div>
+      <h3 class="reveal delay-1">
+        <em>Diana Hernandez</em><br/>
+        founder · Eyeconic
+      </h3>
+      <div class="where reveal delay-2">
+        eyeconic.tech · v0.1 · live in Frankfurt<br/>
+        <a href="https://github.com/dianahernandezZ" target="_blank" rel="noopener" style="color:var(--iris); text-decoration:none; font-family:var(--mono); font-size:11px; letter-spacing:0.16em;">
+          github.com/dianahernandezZ ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / WAITLIST -->
+  <section class="contact" id="contact">
+    <div class="shell">
+      <div class="lead reveal">
+        <div class="eyebrow"><span class="dot"></span>request access</div>
+        <h2>Drop your email.<br/><em>We'll see you.</em></h2>
+        <p>
+          Private beta is open. We send you a token, the schema doc, a
+          Unity scene you can press play on, and a Three.js example you can
+          drop into a CodeSandbox.
+        </p>
+        <div class="perks">
+          <div class="perk">
+            <span class="glyph">⟶</span>
+            <div class="txt"><strong>API token within 48h</strong> scoped to your project, rate-limited per-second, no monthly cap during beta.</div>
+          </div>
+          <div class="perk">
+            <span class="glyph">⟶</span>
+            <div class="txt"><strong>Direct line to engineering</strong> a shared Slack-or-Discord channel with the people who write the code, not a support queue.</div>
+          </div>
+          <div class="perk">
+            <span class="glyph">⟶</span>
+            <div class="txt"><strong>Schema locked at v1</strong> we will not break your integration. Semver, in writing, signed.</div>
+          </div>
+          <div class="perk">
+            <span class="glyph">⟶</span>
+            <div class="txt"><strong>EU-resident inference</strong> Frankfurt today, US-east soon. GDPR-clean by default.</div>
+          </div>
+        </div>
+      </div>
+
+      <form class="waitlist reveal delay-1" data-stub-form>
+        <div class="head">▸ private beta · cohort 01</div>
+        <div class="field">
+          <label for="name">name</label>
+          <input id="name" name="name" type="text" placeholder="who's asking?" required />
+        </div>
+        <div class="field">
+          <label for="email">email</label>
+          <input id="email" name="email" type="email" placeholder="you@studio.tld" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="role">role</label>
+            <select id="role" name="role" required>
+              <option value="">choose one</option>
+              <option>VTuber / streamer</option>
+              <option>Virtual influencer</option>
+              <option>Game studio</option>
+              <option>Brand / agency</option>
+              <option>Researcher / academic</option>
+              <option>Indie hacker</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rig">rig stack</label>
+            <select id="rig" name="rig">
+              <option value="">not sure yet</option>
+              <option>Unity / VRoid</option>
+              <option>Unreal / MetaHuman</option>
+              <option>Three.js / WebGL</option>
+              <option>Native VRM</option>
+              <option>OBS plugin</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="why">what are you building?</label>
+          <textarea id="why" name="why" placeholder="one or two sentences. tell us about the project — we read every one."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit">
+          Send to Eyeconic <span class="arrow">→</span>
+        </button>
+        <div class="status" data-form-status>secure · stub · we'll wire SMTP next week</div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="signature">
+      <span class="eyebrow"><span class="dot"></span>eyeconic.tech</span>
+      <div style="margin-top: 18px">An avatar API where the iris is <em>awake</em>.</div>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="product.html">What it does</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="play.html">Live demo</a></li>
+        <li><a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">API reference ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="use-cases.html">Use cases</a></li>
+        <li><a href="manifesto.html#contact">Contact</a></li>
+        <li><a href="mailto:dianahernandez@eyeconic.tech">dianahernandez@eyeconic.tech</a></li>
+        <li><a href="https://github.com/dianahernandezZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="https://api.eyeconic.tech/health" target="_blank" rel="noopener">API health ↗</a></li>
+        <li><a>v0.1 · 2026-05</a></li>
+        <li><a>Frankfurt · eu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <div>© <span data-year></span> Eyeconic. All eyes reserved.</div>
+    <div class="depth-meter">depth · 11,034 m · the watching layer</div>
+  </div>
+</footer>
+
+<script src="js/eye.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

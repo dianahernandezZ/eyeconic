@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Play — Eyeconic</title>
+<meta name="description" content="Live API sandbox. Webcam or image upload → real blendshapes, gaze, head pose. The eye is awake right now." />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23061A33'/><circle cx='12' cy='12' r='5' fill='%2300B7E0'/><circle cx='12' cy='12' r='2' fill='%23020E22'/></svg>" />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/eye.css" />
+<link rel="stylesheet" href="css/play.css" />
+<link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas class="ocean-bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <span class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 14">
+          <path class="sclera-m" d="M1 7 C5 1.5 19 1.5 23 7 C19 12.5 5 12.5 1 7 Z"/>
+          <circle class="iris-m iris-r" cx="12" cy="7" r="3.6"/>
+          <circle class="pupil-m" cx="12" cy="7" r="1.4"/>
+        </svg>
+      </span>
+      <span>Eyeconic</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="product.html">Product</a>
+      <a href="developers.html">Developers</a>
+      <a href="use-cases.html">Use cases</a>
+      <a href="manifesto.html">Manifesto</a>
+      <a href="play.html">Play</a>
+    </nav>
+    <a class="nav-cta" href="manifesto.html#contact">Request access <span class="arrow">→</span></a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="play-hero">
+    <div class="shell">
+      <div class="eyebrow"><span class="dot"></span>live sandbox · v0.1</div>
+      <h1 class="display">
+        Point a camera<br/>at your <em>face.</em>
+      </h1>
+      <p class="lead">
+        This page calls the real Eyeconic API on every frame. No backend tricks,
+        no canned demo loop — what you see below is exactly what your rig
+        receives. Webcam works in Chrome and Edge. Image upload works anywhere.
+      </p>
+    </div>
+  </section>
+
+  <section class="play-bar">
+    <div class="shell">
+      <div class="endpoint-field">
+        <span class="lbl">api</span>
+        <input type="text" data-endpoint value="https://api.eyeconic.tech" spellcheck="false" />
+      </div>
+      <div class="mode-toggle">
+        <button data-mode="webcam" class="is-active">webcam</button>
+        <button data-mode="image">image</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="play-stage">
+    <div class="shell">
+      <div>
+        <div class="viewport" data-viewport>
+          <span class="corner live" data-status>idle · pick a source</span>
+          <span class="corner meta">/v1/analyze · base64</span>
+          <video data-video autoplay playsinline muted></video>
+          <img data-image alt="" style="display:none" />
+          <canvas data-overlay></canvas>
+          <div class="placeholder" data-placeholder>
+            <div class="icon">👁</div>
+            <div>
+              <div class="ttl">Pick a <em>source.</em></div>
+              <div class="sub">
+                Tap <strong>Start webcam</strong> for a live feed, or upload
+                a JPEG/PNG to see one-shot analysis. Webcam needs HTTPS in
+                production — local dev works on 127.0.0.1.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="btn btn-primary" data-start-webcam>Start webcam <span class="arrow">→</span></button>
+          <button class="btn btn-ghost" data-stop-webcam style="display:none">Stop</button>
+          <label class="btn btn-ghost file-btn" data-file-btn>
+            Upload image <span class="arrow">↗</span>
+            <input type="file" data-file accept="image/*" />
+          </label>
+          <button class="btn btn-ghost" data-pause>Pause</button>
+        </div>
+      </div>
+
+      <aside class="telemetry">
+        <div class="tile stats" data-stats-tile>
+          <div class="head"><span>signal · live</span><span class="ind"></span></div>
+          <div class="item"><div class="v" data-ms>—</div><div class="l">processing · ms</div></div>
+          <div class="item"><div class="v" data-fps>—</div><div class="l">frames / sec</div></div>
+        </div>
+
+        <div class="tile">
+          <div class="head"><span>gaze · per eye</span><span style="color:var(--iris)">○</span></div>
+          <div class="gaze-radar">
+            <div class="gaze-dot left" data-gaze-l></div>
+            <div class="gaze-dot right" data-gaze-r></div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-family:var(--mono); font-size:10px; letter-spacing:0.12em; color:var(--pearl-dim); text-transform:uppercase;">
+            <span style="color:var(--iris)">● left</span>
+            <span style="color:var(--amber)">● right</span>
+          </div>
+        </div>
+
+        <div class="tile" data-pose>
+          <div class="head"><span>head pose · deg</span></div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:14px;">
+            <div>
+              <div style="font-family:var(--display); font-size:22px; color:var(--iris); letter-spacing:-0.015em;" data-yaw>—</div>
+              <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--pearl-dim); text-transform:uppercase; margin-top:4px;">yaw</div>
+            </div>
+            <div>
+              <div style="font-family:var(--display); font-size:22px; color:var(--iris); letter-spacing:-0.015em;" data-pitch>—</div>
+              <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--pearl-dim); text-transform:uppercase; margin-top:4px;">pitch</div>
+            </div>
+            <div>
+              <div style="font-family:var(--display); font-size:22px; color:var(--iris); letter-spacing:-0.015em;" data-roll>—</div>
+              <div style="font-family:var(--mono); font-size:10px; letter-spacing:0.14em; color:var(--pearl-dim); text-transform:uppercase; margin-top:4px;">roll</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tile">
+          <div class="head"><span>emotion · top-1</span></div>
+          <div class="emotion"><span data-emo>—</span><span class="conf" data-emo-conf></span></div>
+        </div>
+
+        <div class="tile">
+          <div class="head"><span>blendshapes · 12 / 52</span></div>
+          <div class="bars" data-bars></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="shell">
+      <h3 class="display">What you're <em>looking at.</em></h3>
+      <p>
+        Every frame is POSTed to <code>/v1/analyze/base64</code>, run through
+        MediaPipe + the Eyeconic eye model in roughly 15 ms, and returned as
+        the JSON payload you see in the side panel.
+      </p>
+      <p>
+        Frames are analysed in-memory and discarded — no pixel data is logged
+        or stored. Schema is the same as production: 52 ARKit-compatible
+        blendshapes, per-eye gaze vectors, head pose, emotion confidence.
+      </p>
+      <p>
+        Point the <code>api</code> field above at your own deployment if
+        you'd rather hit a local backend.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="ambient-eye l"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="ambient-eye r"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="shell">
+      <h2 class="display reveal">Like what you <em>saw?</em></h2>
+      <p class="reveal delay-1">Beta tokens go out within 48 hours of signup.</p>
+      <div class="actions reveal delay-2">
+        <a class="btn btn-primary" href="manifesto.html#contact">Request a token <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="developers.html">Read the docs <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="signature">
+      <span class="eyebrow"><span class="dot"></span>eyeconic.tech</span>
+      <div style="margin-top: 18px">An avatar API where the iris is <em>awake</em>.</div>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="product.html">What it does</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="play.html">Live demo</a></li>
+        <li><a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">API reference ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="use-cases.html">Use cases</a></li>
+        <li><a href="manifesto.html#contact">Contact</a></li>
+        <li><a href="mailto:dianahernandez@eyeconic.tech">dianahernandez@eyeconic.tech</a></li>
+        <li><a href="https://github.com/dianahernandezZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="https://api.eyeconic.tech/health" target="_blank" rel="noopener">API health ↗</a></li>
+        <li><a>v0.1 · 2026-05</a></li>
+        <li><a>Frankfurt · eu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <div>© <span data-year></span> Eyeconic. All eyes reserved.</div>
+    <div class="depth-meter">depth · 11,034 m · the watching layer</div>
+  </div>
+</footer>
+
+<script src="js/eye.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/play.js"></script>
+</body>
+</html>

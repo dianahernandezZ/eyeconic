@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>Product — Eyeconic</title>
+<meta name="description" content="What the Eyeconic API does. Drive any avatar rig with 52 ARKit blendshapes, per-eye gaze and micro-expressions in 15 ms." />
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='10' fill='%23061A33'/><circle cx='12' cy='12' r='5' fill='%2300B7E0'/><circle cx='12' cy='12' r='2' fill='%23020E22'/></svg>" />
+<link rel="stylesheet" href="css/core.css" />
+<link rel="stylesheet" href="css/eye.css" />
+<link rel="stylesheet" href="css/product.css" />
+<link rel="stylesheet" href="css/mobile.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<canvas class="ocean-bg" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="shell">
+    <a class="brand" href="index.html">
+      <span class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 14">
+          <path class="sclera-m" d="M1 7 C5 1.5 19 1.5 23 7 C19 12.5 5 12.5 1 7 Z"/>
+          <circle class="iris-m iris-r" cx="12" cy="7" r="3.6"/>
+          <circle class="pupil-m" cx="12" cy="7" r="1.4"/>
+        </svg>
+      </span>
+      <span>Eyeconic</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="product.html">Product</a>
+      <a href="developers.html">Developers</a>
+      <a href="use-cases.html">Use cases</a>
+      <a href="manifesto.html">Manifesto</a>
+      <a href="play.html">Play</a>
+    </nav>
+    <a class="nav-cta" href="manifesto.html#contact">Request access <span class="arrow">→</span></a>
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="prod-hero">
+    <div class="shell">
+      <div class="eyebrow reveal"><span class="dot"></span>the product</div>
+      <h1 class="display reveal delay-1">
+        One endpoint.<br/>
+        <em>Fifty-two</em> shapes.<br/>
+        A face that looks back.
+      </h1>
+      <p class="lead reveal delay-2">
+        Eyeconic turns any camera input into a complete avatar-rig payload —
+        ARKit-compatible blendshapes, per-eye gaze, head pose, dilation, blink,
+        squint. Drop the JSON into Unity, Unreal, Three or VRM. No middleware,
+        no model glue, no per-rig retraining.
+      </p>
+    </div>
+  </section>
+
+  <section class="rig">
+    <div class="shell">
+      <div class="rig-copy reveal">
+        <div class="eyebrow"><span class="dot"></span>interactive demo</div>
+        <h2 class="display">Pull a slider.<br/><em>Watch it react.</em></h2>
+        <p>
+          These six controls are six of the fifty-two blendshapes we stream
+          every frame. The real API does this from a webcam, automatically,
+          in fifteen milliseconds.
+        </p>
+        <p>
+          Move your eyes off the puppet feeling. Squint. Dilate. Blink halfway.
+          Notice how fast a face becomes a <em>face</em> when the eye-region
+          carries weight.
+        </p>
+        <div class="sliders">
+          <div class="slider-row">
+            <span class="name">look_x</span>
+            <input type="range" min="-1" max="1" step="0.01" value="0" data-slider="lookX" />
+            <span class="v" data-out="lookX">0.00</span>
+          </div>
+          <div class="slider-row">
+            <span class="name">look_y</span>
+            <input type="range" min="-1" max="1" step="0.01" value="0" data-slider="lookY" />
+            <span class="v" data-out="lookY">0.00</span>
+          </div>
+          <div class="slider-row">
+            <span class="name">blink</span>
+            <input type="range" min="0" max="1" step="0.01" value="0" data-slider="blink" />
+            <span class="v" data-out="blink">0.00</span>
+          </div>
+          <div class="slider-row">
+            <span class="name">squint</span>
+            <input type="range" min="0" max="1" step="0.01" value="0" data-slider="squint" />
+            <span class="v" data-out="squint">0.00</span>
+          </div>
+          <div class="slider-row">
+            <span class="name">dilate</span>
+            <input type="range" min="0" max="1" step="0.01" value="0" data-slider="dilate" />
+            <span class="v" data-out="dilate">0.00</span>
+          </div>
+          <div class="slider-row">
+            <span class="name">eye_wide</span>
+            <input type="range" min="0" max="1" step="0.01" value="0" data-slider="wide" />
+            <span class="v" data-out="wide">0.00</span>
+          </div>
+        </div>
+        <div class="hero-cta" style="margin-top: 28px">
+          <button class="btn btn-ghost" data-randomize>Randomize <span class="arrow">↻</span></button>
+          <button class="btn btn-ghost" data-reset>Reset</button>
+        </div>
+      </div>
+
+      <div class="rig-stage reveal delay-1">
+        <div class="crosshair"></div>
+        <span class="axis-label ax-tl">+y · up</span>
+        <span class="axis-label ax-tr">stream · /v1</span>
+        <span class="axis-label ax-bl">−x · in</span>
+        <span class="axis-label ax-br">52 · shapes</span>
+        <div class="eye" data-eye data-rig-eye data-range="38" data-pupil="22" data-dilate="16"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare">
+    <div class="shell">
+      <div class="compare-head reveal">
+        <h2 class="display">A dead stare.<br/>And <em>a glance back.</em></h2>
+        <p>
+          The thing every VTuber rig gets wrong: eyes drift on a fixed schedule,
+          blink on a metronome, never react to the audience. Eyeconic changes
+          one variable — the eye region — and the avatar wakes up.
+        </p>
+      </div>
+      <div class="compare-grid">
+        <div class="compare-card dead reveal">
+          <span class="tag">before · industry default</span>
+          <div class="stage">
+            <div class="eye" data-eye data-dead-eye data-range="6" data-pupil="18" data-dilate="0"></div>
+          </div>
+          <h3>Dead VTuber eyes</h3>
+          <p>Linear blink loop. Fixed gaze. No dilation. The mouth talks; the face doesn't.</p>
+          <ul>
+            <li>4-second metronome blink</li>
+            <li>No per-eye gaze</li>
+            <li>No squint, no widen</li>
+            <li>Audience invisible</li>
+          </ul>
+        </div>
+        <div class="compare-card live reveal delay-1">
+          <span class="tag">after · /v1/analyze</span>
+          <div class="stage">
+            <div class="eye" data-eye data-range="22" data-pupil="22" data-dilate="14"></div>
+          </div>
+          <h3>An <em>Eyeconic</em> face</h3>
+          <p>Saccades. Asymmetric blinks. Dilation on attention. Eyes that follow the camera.</p>
+          <ul>
+            <li>3–4 saccades / sec</li>
+            <li>Independent left/right gaze</li>
+            <li>12 eye-specific shapes</li>
+            <li>15 ms / frame, CPU</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="spec">
+    <div class="shell">
+      <h2 class="display reveal">What lands in <em>every</em> response.</h2>
+      <div class="spec-table">
+        <div class="spec-row reveal">
+          <div class="k">eyes.left / right</div>
+          <div class="v">gaze vector<span class="unit">2D · normalized</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">eyes.* openness</div>
+          <div class="v">0 → 1<span class="unit">per eye</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">eyes.* squint</div>
+          <div class="v">0 → 1<span class="unit">per eye</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">iris_center_px</div>
+          <div class="v">sub-pixel<span class="unit">image space</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">blink_state</div>
+          <div class="v">open / closing / closed / opening</div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">head_pose_deg</div>
+          <div class="v">yaw · pitch · roll</div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">blendshapes</div>
+          <div class="v"><em>52</em> ARKit-compatible<span class="unit">stable schema</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">landmarks_count</div>
+          <div class="v">478<span class="unit">3D pts</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">emotion</div>
+          <div class="v">7-class<span class="unit">+ confidence</span></div>
+        </div>
+        <div class="spec-row reveal">
+          <div class="k">processing_ms</div>
+          <div class="v">~15<span class="unit">CPU · p50</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <div class="ambient-eye l"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="ambient-eye r"><div class="eye" data-eye data-range="14" data-pupil="20" data-dilate="6"></div></div>
+    <div class="shell">
+      <h2 class="display reveal">Plug it into <em>your</em> rig.</h2>
+      <p class="reveal delay-1">Unity package, Unreal plugin, Three.js helper, raw WebSocket. Pick a transport.</p>
+      <div class="actions reveal delay-2">
+        <a class="btn btn-primary" href="developers.html">Read the docs <span class="arrow">→</span></a>
+        <a class="btn btn-ghost" href="play.html">Open the sandbox <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <div class="signature">
+      <span class="eyebrow"><span class="dot"></span>eyeconic.tech</span>
+      <div style="margin-top: 18px">An avatar API where the iris is <em>awake</em>.</div>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <ul>
+        <li><a href="product.html">What it does</a></li>
+        <li><a href="developers.html">Developers</a></li>
+        <li><a href="play.html">Live demo</a></li>
+        <li><a href="https://api.eyeconic.tech/docs" target="_blank" rel="noopener">API reference ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="use-cases.html">Use cases</a></li>
+        <li><a href="manifesto.html#contact">Contact</a></li>
+        <li><a href="mailto:dianahernandez@eyeconic.tech">dianahernandez@eyeconic.tech</a></li>
+        <li><a href="https://github.com/dianahernandezZ" target="_blank" rel="noopener">GitHub ↗</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Status</h4>
+      <ul>
+        <li><a href="https://api.eyeconic.tech/health" target="_blank" rel="noopener">API health ↗</a></li>
+        <li><a>v0.1 · 2026-05</a></li>
+        <li><a>Frankfurt · eu</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="shell footer-bottom">
+    <div>© <span data-year></span> Eyeconic. All eyes reserved.</div>
+    <div class="depth-meter">depth · 11,034 m · the watching layer</div>
+  </div>
+</footer>
+
+<script src="js/eye.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>
